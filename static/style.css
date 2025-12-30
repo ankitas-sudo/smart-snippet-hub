@@ -1,0 +1,191 @@
+/* static/style.css */
+
+:root {
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent-glow: 0 0 20px rgba(56, 189, 248, 0.2);
+    
+    /* Category Colors */
+    --color-elementor: #d63384; /* Pink/Purple */
+    --color-gutenberg: #0dcaf0; /* Cyan */
+    --color-html: #fd7e14;      /* Orange */
+    --color-css: #6610f2;       /* Indigo */
+    --color-email: #20c997;     /* Teal */
+    --color-default: #adb5bd;   /* Gray */
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(214, 51, 132, 0.05) 0%, transparent 40%);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* Navbar with Glass Effect */
+.glass-nav {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* The Main Input Card */
+.add-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.form-control, .form-select {
+    background-color: #334155;
+    border: 1px solid #475569;
+    color: white;
+    border-radius: 8px;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #334155;
+    border-color: #38bdf8;
+    color: white;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.form-control::placeholder { color: #64748b; }
+
+/* Snippet Cards */
+.snippet-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.snippet-card:hover {
+    transform: translateY(-5px);
+    background: rgba(51, 65, 85, 0.8);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Category Left Borders */
+.cat-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+/* Syntax Highlighting Mockup */
+pre {
+    background: #0d1117;
+    color: #e6edf3;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    max-height: 200px;
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #0d1117;
+}
+
+/* Copy Button */
+.btn-copy {
+    background: transparent;
+    border: 1px solid #475569;
+    color: #94a3b8;
+    transition: all 0.2s;
+}
+
+.btn-copy:hover {
+    background: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
+    box-shadow: var(--accent-glow);
+}
+
+/* Custom Badge Colors */
+.badge-elementor { background-color: rgba(214, 51, 132, 0.2); color: #f783ac; border: 1px solid rgba(214, 51, 132, 0.4); }
+.badge-gutenberg { background-color: rgba(13, 202, 240, 0.2); color: #6edff6; border: 1px solid rgba(13, 202, 240, 0.4); }
+.badge-html { background-color: rgba(253, 126, 20, 0.2); color: #ffbf85; border: 1px solid rgba(253, 126, 20, 0.4); }
+.badge-css { background-color: rgba(102, 16, 242, 0.2); color: #b085f5; border: 1px solid rgba(102, 16, 242, 0.4); }
+.badge-email { background-color: rgba(32, 201, 151, 0.2); color: #75e6da; border: 1px solid rgba(32, 201, 151, 0.4); }
+.badge-other { background-color: rgba(108, 117, 125, 0.2); color: #d1d5db; border: 1px solid rgba(108, 117, 125, 0.4); }
+.plus-button{padding:10px 14px}
+
+/* --- ANIMATIONS --- */
+
+/* 1. Define the Keyframes (The Animation Logic) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes softPulse {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 2. Apply Animations to Elements */
+
+/* The Main Container fades in first */
+.container {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* The "Add New" Card pulses slowly */
+.add-card {
+    animation: fadeInUp 0.8s ease-out, softPulse 3s infinite;
+}
+
+/* 3. Staggered Entrance for Snippet Cards */
+/* This makes them pop in one by one using a delay loop */
+.snippet-item {
+    opacity: 0; /* Hidden initially */
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Apply delays to the first 10 items so they cascade */
+.snippet-item:nth-child(1) { animation-delay: 0.1s; }
+.snippet-item:nth-child(2) { animation-delay: 0.2s; }
+.snippet-item:nth-child(3) { animation-delay: 0.3s; }
+.snippet-item:nth-child(4) { animation-delay: 0.4s; }
+.snippet-item:nth-child(5) { animation-delay: 0.5s; }
+.snippet-item:nth-child(6) { animation-delay: 0.6s; }
+.snippet-item:nth-child(7) { animation-delay: 0.7s; }
+.snippet-item:nth-child(8) { animation-delay: 0.8s; }
+.snippet-item:nth-child(9) { animation-delay: 0.9s; }
+.snippet-item:nth-child(10) { animation-delay: 1.0s; }
+
+/* 4. Smooth Hover Focus for Inputs */
+.form-control, .form-select {
+    transition: all 0.3s ease;
+}
+
+/* 5. Button Hover Animation */
+.btn {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:active {
+    transform: scale(0.95); /* Slight shrink when clicked */
+}

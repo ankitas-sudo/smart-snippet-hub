@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Snippet Hub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg glass-nav sticky-top mb-5">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-white" href="#">
+            <i class="bi bi-code-square me-2 text-info"></i>Snippet<span class="text-info">Hub</span>
+        </a>
+        
+        <div class="d-flex align-items-center">
+            <span class="text-secondary small me-3 d-none d-md-block">
+                User: <span class="text-white">{{ name }}</span>
+            </span>
+            <a href="/logout" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="add-card p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary rounded-circle me-3 bg-opacity-25 text-primary plus-button">
+                        <i class="bi bi-plus-lg"></i>
+                    </div>
+                    <h5 class="m-0 fw-bold">Create New Snippet</h5>
+                </div>
+                
+                <form action="/add" method="POST">
+                    <div class="row g-2">
+                        <div class="col-md-7">
+                            <input type="text" name="title" class="form-control" placeholder="Snippet Title (e.g. Hero Section)" required>
+                        </div>
+                        <div class="col-md-5">
+                            <select name="category" class="form-select">
+                                <option value="Elementor JSON">Elementor JSON</option>
+                                <option value="Gutenberg Block">Gutenberg Block</option>
+                                <option value="HTML Block">HTML Block</option>
+                                <option value="CSS Class">CSS Class</option>
+                                <option value="Email Template">Email Template</option>
+                                <option value="General Text">General</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-2">
+                            <textarea name="content" class="form-control font-monospace" rows="3" placeholder="// Paste code here..." required></textarea>
+                        </div>
+                        <div class="col-12 mt-3 text-end">
+                            <button type="submit" class="btn btn-info fw-bold px-4 rounded-pill">Save to Hub <i class="bi bi-arrow-right ms-1"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12 position-relative">
+            <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+            <input type="text" id="searchInput" class="form-control form-control-lg ps-5" placeholder="Search repository...">
+        </div>
+    </div>
+
+    <div class="row g-4" id="snippetList">
+        {% for snippet in snippets %}
+        <div class="col-md-6 snippet-item">
+            
+            {% set cat_color = 'var(--color-default)' %}
+            {% set badge_class = 'badge-other' %}
+            
+            {% if 'Elementor' in snippet[2] %} 
+                {% set cat_color = 'var(--color-elementor)' %} 
+                {% set badge_class = 'badge-elementor' %}
+            {% endif %}
+            
+            {% if 'Gutenberg' in snippet[2] %} 
+                {% set cat_color = 'var(--color-gutenberg)' %} 
+                {% set badge_class = 'badge-gutenberg' %}
+            {% endif %}
+
+            {% if 'HTML' in snippet[2] %} 
+                {% set cat_color = 'var(--color-html)' %} 
+                {% set badge_class = 'badge-html' %}
+            {% endif %}
+
+            {% if 'CSS' in snippet[2] %} 
+                {% set cat_color = 'var(--color-css)' %} 
+                {% set badge_class = 'badge-css' %}
+            {% endif %}
+
+            {% if 'Email' in snippet[2] %} 
+                {% set cat_color = 'var(--color-email)' %} 
+                {% set badge_class = 'badge-email' %}
+            {% endif %}
+
+            <div class="card snippet-card h-100">
+                <div class="cat-line" style="background-color: {{ cat_color }}"></div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="card-title fw-bold m-0 text-white">{{ snippet[1] }}</h6>
+                        <span class="badge rounded-pill {{ badge_class }}">{{ snippet[2] }}</span>
+                    </div>
+                    
+                    <pre><code>{{ snippet[3] }}</code></pre>
+                    
+                    <button class="btn btn-copy btn-sm w-100 mt-2 fw-bold" onclick="copyToClipboard(this, `{{ snippet[3] }}`)">
+                        <i class="bi bi-clipboard me-1"></i> Copy Code
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function copyToClipboard(btn, text) {
+        navigator.clipboard.writeText(text);
+        let originalHTML = btn.innerHTML;
+        
+        btn.innerHTML = `<i class="bi bi-check-lg"></i> Copied!`;
+        btn.classList.add("btn-success");
+        btn.style.borderColor = "#20c997";
+        btn.style.color = "#fff";
+        
+        setTimeout(() => { 
+            btn.innerHTML = originalHTML;
+            btn.classList.remove("btn-success");
+            btn.style.borderColor = "";
+            btn.style.color = "";
+        }, 2000);
+    }
+
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let items = document.querySelectorAll('.snippet-item');
+        items.forEach(function(item) {
+            let text = item.innerText.toLowerCase();
+            item.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>
